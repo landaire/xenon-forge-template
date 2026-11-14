@@ -154,17 +154,17 @@ function Test-HostTools($Architecture) {
     $cargo = Get-Command cargo -ErrorAction SilentlyContinue
     $rustup = Get-Command rustup -ErrorAction SilentlyContinue
     if (-not $cargo -or -not $rustup) {
-        Write-MissingOptional "Cargo toolchain" "Cargo builds need rustup, Cargo, Rust 1.98.0, and its rust-src component."
+        Write-MissingOptional "Cargo toolchain" "Cargo builds need rustup, Cargo, Rust 1.100.0, and its rust-src component."
     }
     else {
         $toolchains = & rustup toolchain list 2>$null
-        if ($LASTEXITCODE -ne 0 -or -not ($toolchains | Select-String -Pattern '^1\.98\.0(?:-| |$)' -Quiet)) {
-            Write-MissingOptional "Rust 1.98.0" "Cargo builds need rustup toolchain install 1.98.0."
+        if ($LASTEXITCODE -ne 0 -or -not ($toolchains | Select-String -Pattern '^1\.100\.0(?:-| |$)' -Quiet)) {
+            Write-MissingOptional "Rust 1.100.0" "Cargo builds need rustup toolchain install 1.100.0."
         }
         else {
-            $components = & rustup component list --installed --toolchain 1.98.0 2>$null
+            $components = & rustup component list --installed --toolchain 1.100.0 2>$null
             if ($LASTEXITCODE -ne 0 -or -not ($components | Select-String -Pattern '^rust-src' -Quiet)) {
-                Write-MissingOptional "rust-src" "Cargo builds need rustup component add rust-src --toolchain 1.98.0."
+                Write-MissingOptional "rust-src" "Cargo builds need rustup component add rust-src --toolchain 1.100.0."
             }
         }
     }

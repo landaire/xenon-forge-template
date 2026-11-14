@@ -94,11 +94,11 @@ check_host_tools() {
         missing_required python3 "Buck build and run actions need Python 3.11 or later."
 
     if ! have cargo || ! have rustup; then
-        missing_optional "Cargo toolchain" "Cargo builds need rustup, Cargo, Rust 1.98.0, and its rust-src component."
-    elif ! rustup toolchain list 2>/dev/null | grep -q '^1\.98\.0'; then
-        missing_optional "Rust 1.98.0" "Cargo builds need rustup toolchain install 1.98.0."
-    elif ! rustup component list --installed --toolchain 1.98.0 2>/dev/null | grep -q '^rust-src'; then
-        missing_optional rust-src "Cargo builds need rustup component add rust-src --toolchain 1.98.0."
+        missing_optional "Cargo toolchain" "Cargo builds need rustup, Cargo, Rust 1.100.0, and its rust-src component."
+    elif ! rustup toolchain list 2>/dev/null | grep -q '^1\.100\.0'; then
+        missing_optional "Rust 1.100.0" "Cargo builds need rustup toolchain install 1.100.0."
+    elif ! rustup component list --installed --toolchain 1.100.0 2>/dev/null | grep -q '^rust-src'; then
+        missing_optional rust-src "Cargo builds need rustup component add rust-src --toolchain 1.100.0."
     fi
 
     have reindeer ||

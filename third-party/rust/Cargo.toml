@@ -10,7 +10,7 @@ version = "0.0.0"
 edition = "2024"
 # The release that the xbox360 cell builds with. The resolver prefers crate
 # versions that support it.
-rust-version = "1.98"
+rust-version = "1.100"
 publish = false
 
 [lib]
