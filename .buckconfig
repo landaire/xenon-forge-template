@@ -23,7 +23,7 @@
 
 [external_cell_xbox360]
   git_origin = https://github.com/landaire/xenon-forge
-  commit_hash = 2e34a90362261980c64d94c87b55ed00f4e83707
+  commit_hash = 434e2a1d2e6072dce695e3c8011f9c680245852d
 
 [external_cell_rustc_bootstrap]
   git_origin = https://github.com/landaire-contrib/buck2-rustc-bootstrap

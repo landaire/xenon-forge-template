@@ -131,11 +131,6 @@ function Test-HostTools($Architecture) {
         Write-MissingRequired "long paths" "buck-out paths exceed 260 characters. As administrator, set LongPathsEnabled to 1 under HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem."
     }
 
-    $clangTargets = if (Get-Command clang -ErrorAction SilentlyContinue) { & clang --print-targets }
-    if (-not ($clangTargets | Select-String -Pattern '^\s*ppc32\s' -Quiet)) {
-        Write-MissingOptional "clang" "PPC32 C titles need clang with the PowerPC target on the PATH of the Buck2 daemon."
-    }
-
     # Windows puts a python alias on PATH that only opens the Microsoft Store.
     $pythonFound = $false
     if (Get-Command python -ErrorAction SilentlyContinue) {

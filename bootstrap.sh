@@ -88,8 +88,6 @@ check_host_tools() {
         ;;
     esac
 
-    clang --print-targets 2>/dev/null | grep -q '^ *ppc32 ' ||
-        missing_optional clang "PPC32 C titles need clang with the PowerPC target on the PATH of the Buck2 daemon."
     python3 -c 'import sys; sys.exit(sys.version_info < (3, 11))' 2>/dev/null ||
         missing_required python3 "Buck build and run actions need Python 3.11 or later."
 
